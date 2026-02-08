@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experio - Plan Your Perfect Trip | Intent-Based Travel Planning</title>
+    <meta name="description" content="Plan your entire trip end-to-end in one flow based on travel intent. Voice-powered trip planning with smart recommendations and seamless booking.">
+    <meta name="keywords" content="travel planning, trip booking, vacation planner, travel intent, voice search, Experio">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Experio - Plan Your Perfect Trip">
+    <meta property="og:description" content="Revolutionary intent-based travel planning. Plan your entire trip end-to-end in one flow.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&h=630&fit=crop">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+</head>
+<body>
+    <!-- Landing Screen -->
+    <div id="landing-screen" class="screen active">
+        <div class="container">
+            <header class="app-header">
+                <h1 class="logo">Experio</h1>
+                <p class="tagline">Plan your perfect trip in one flow</p>
+            </header>
+            
+            <main class="main-content">
+                <div class="voice-input-section">
+                    <button class="voice-btn" id="voice-btn">
+                        <i class="fas fa-microphone"></i>
+                        <span>Plan my trip by voice</span>
+                    </button>
+                    <div class="voice-indicator" id="voice-indicator">
+                        <i class="fas fa-circle"></i> Listening...
+                    </div>
+                </div>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="text-input-section">
+                    <textarea 
+                        class="trip-input" 
+                        id="trip-input"
+                        placeholder="I want a 5-day beach vacation with friends under ₹50,000"
+                    ></textarea>
+                    <button class="search-btn" id="search-btn">
+                        <i class="fas fa-search"></i>
+                        Search Trips
+                    </button>
+                </div>
+                
+                <div class="quick-intents">
+                    <h3>Quick Start</h3>
+                    <div class="intent-chips">
+                        <button class="intent-chip" data-intent="beach">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <span>Beach</span>
+                        </button>
+                        <button class="intent-chip" data-intent="adventure">
+                            <i class="fas fa-mountain"></i>
+                            <span>Adventure</span>
+                        </button>
+                        <button class="intent-chip" data-intent="culture">
+                            <i class="fas fa-landmark"></i>
+                            <span>Culture</span>
+                        </button>
+                        <button class="intent-chip" data-intent="relaxation">
+                            <i class="fas fa-spa"></i>
+                            <span>Relaxation</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="group-selector">
+                    <h3>Who are you traveling with?</h3>
+                    <div class="group-chips">
+                        <button class="group-chip" data-group="solo">
+                            <i class="fas fa-user"></i>
+                            <span>Solo</span>
+                        </button>
+                        <button class="group-chip" data-group="friends">
+                            <i class="fas fa-users"></i>
+                            <span>Friends</span>
+                        </button>
+                        <button class="group-chip" data-group="family">
+                            <i class="fas fa-home"></i>
+                            <span>Family</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Intent & Preferences Screen -->
+    <div id="preferences-screen" class="screen">
+        <div class="container">
+            <header class="screen-header">
+                <button class="back-btn" id="preferences-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Trip Preferences</h2>
+            </header>
+            
+            <main class="preferences-content">
+                <div class="form-section">
+                    <label class="form-label">Destination</label>
+                    <div class="destination-options">
+                        <button class="destination-btn active" data-destination="flexible">
+                            <i class="fas fa-globe"></i>
+                            Open to suggestions
+                        </button>
+                        <button class="destination-btn" data-destination="fixed">
+                            <i class="fas fa-map-marker-alt"></i>
+                            I have a specific destination
+                        </button>
+                    </div>
+                    <input type="text" class="destination-input" id="destination-input" placeholder="Enter destination" style="display: none;">
+                </div>
+                
+                <div class="form-section">
+                    <label class="form-label">Budget Range</label>
+                    <div class="budget-slider">
+                        <input type="range" id="budget-range" min="10000" max="200000" value="50000" step="5000">
+                        <div class="budget-display">
+                            <span id="budget-value">₹50,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <label class="form-label">Trip Duration</label>
+                    <div class="duration-toggle">
+                        <button class="duration-btn active" data-days="4">4 Days</button>
+                        <button class="duration-btn" data-days="6">6 Days</button>
+                        <button class="compare-btn" id="compare-durations">
+                            <i class="fas fa-balance-scale"></i>
+                            Compare
+                        </button>
+                    </div>
+                    <div class="duration-comparison" id="duration-comparison" style="display: none;">
+                        <div class="comparison-card">
+                            <h4>4 Days</h4>
+                            <p class="budget-impact">₹35,000 - ₹45,000</p>
+                            <p class="duration-desc">Quick getaway, focused experiences</p>
+                        </div>
+                        <div class="comparison-card">
+                            <h4>6 Days</h4>
+                            <p class="budget-impact">₹50,000 - ₹65,000</p>
+                            <p class="duration-desc">Relaxed pace, more exploration</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <label class="form-label">Food Preference</label>
+                    <div class="food-options">
+                        <button class="food-btn active" data-food="veg">
+                            <i class="fas fa-leaf"></i>
+                            Vegetarian
+                        </button>
+                        <button class="food-btn" data-food="non-veg">
+                            <i class="fas fa-drumstick-bite"></i>
+                            Non-Vegetarian
+                        </button>
+                        <button class="food-btn" data-food="both">
+                            <i class="fas fa-utensils"></i>
+                            Both
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <label class="form-label">Travel Companions</label>
+                    <div class="companion-input">
+                        <input type="number" id="companion-count" min="1" max="10" value="2">
+                        <span>people</span>
+                    </div>
+                </div>
+                
+                <button class="continue-btn" id="continue-to-discovery">
+                    Continue to Discovery
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </main>
+        </div>
+    </div>
+
+    <!-- Visual Discovery Screen -->
+    <div id="discovery-screen" class="screen">
+        <div class="container">
+            <header class="screen-header">
+                <button class="back-btn" id="discovery-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Discover Your Destination</h2>
+            </header>
+            
+            <main class="discovery-content">
+                <div class="destination-cards" id="destination-cards">
+                    <!-- Cards will be dynamically generated -->
+                </div>
+                
+                <div class="swipe-indicator">
+                    <i class="fas fa-hand-point-up"></i>
+                    <span>Swipe to explore more</span>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Itinerary Builder Screen -->
+    <div id="itinerary-screen" class="screen">
+        <div class="container">
+            <header class="screen-header">
+                <button class="back-btn" id="itinerary-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Your Trip Itinerary</h2>
+                <div class="duration-toggle-header">
+                    <button class="duration-toggle-btn active" data-days="4">4 Days</button>
+                    <button class="duration-toggle-btn" data-days="6">6 Days</button>
+                </div>
+            </header>
+            
+            <main class="itinerary-content">
+                <div class="budget-summary">
+                    <div class="budget-item">
+                        <span>Total Budget</span>
+                        <span id="itinerary-budget">₹50,000</span>
+                    </div>
+                    <div class="budget-item">
+                        <span>Estimated Cost</span>
+                        <span id="itinerary-cost">₹45,000</span>
+                    </div>
+                </div>
+                
+                <div class="itinerary-timeline" id="itinerary-timeline">
+                    <!-- Timeline will be dynamically generated -->
+                </div>
+                
+                <button class="continue-btn" id="continue-to-experiences">
+                    Add Local Experiences
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </main>
+        </div>
+    </div>
+
+    <!-- Local Experiences Screen -->
+    <div id="experiences-screen" class="screen full-screen">
+        <!-- Top Navigation Bar -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <button class="back-btn" id="experiences-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <span class="app-name">Experio</span>
+            </div>
+            <div class="nav-center">
+                <h1>Local Experiences</h1>
+            </div>
+            <div class="nav-right">
+                <button class="profile-btn">
+                    <i class="fas fa-user-circle"></i>
+                </button>
+                <button class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="experiences-main">
+            <!-- Left Column - Filters -->
+            <aside class="filters-sidebar">
+                <div class="filter-section">
+                    <h3>Category</h3>
+                    <div class="category-tabs">
+                        <button class="category-tab active" data-category="restaurants">
+                            <i class="fas fa-utensils"></i>
+                            Restaurants
+                        </button>
+                        <button class="category-tab" data-category="events">
+                            <i class="fas fa-calendar-alt"></i>
+                            Events
+                        </button>
+                        <button class="category-tab" data-category="activities">
+                            <i class="fas fa-hiking"></i>
+                            Activities
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Budget Range</h3>
+                    <div class="budget-filter">
+                        <input type="range" id="budget-filter-range" min="0" max="5000" value="2500" step="100">
+                        <div class="budget-display">
+                            <span id="budget-filter-value">₹2,500</span>
+                        </div>
+                    </div>
+                    <div class="budget-presets">
+                        <button class="preset-btn" data-budget="500">Under ₹500</button>
+                        <button class="preset-btn" data-budget="1000">Under ₹1,000</button>
+                        <button class="preset-btn" data-budget="2000">Under ₹2,000</button>
+                        <button class="preset-btn" data-budget="5000">Under ₹5,000</button>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Rating</h3>
+                    <div class="rating-filter">
+                        <label class="rating-option">
+                            <input type="checkbox" name="rating" value="4.5" checked>
+                            <span class="stars">★★★★☆</span>
+                            <span>4.5+</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="checkbox" name="rating" value="4.0">
+                            <span class="stars">★★★★☆</span>
+                            <span>4.0+</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="checkbox" name="rating" value="3.5">
+                            <span class="stars">★★★☆☆</span>
+                            <span>3.5+</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>Food Preference</h3>
+                    <div class="food-filter">
+                        <label class="food-option">
+                            <input type="checkbox" name="food" value="veg" checked>
+                            <span>Vegetarian</span>
+                        </label>
+                        <label class="food-option">
+                            <input type="checkbox" name="food" value="non-veg">
+                            <span>Non-Vegetarian</span>
+                        </label>
+                        <label class="food-option">
+                            <input type="checkbox" name="food" value="both">
+                            <span>Both</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button class="clear-filters-btn">Clear All</button>
+                    <button class="apply-filters-btn">Apply Filters</button>
+                </div>
+            </aside>
+
+            <!-- Right Column - Content -->
+            <section class="experiences-content">
+                <div class="content-header">
+                    <div class="results-info">
+                        <span class="results-count">Showing 12 experiences</span>
+                        <span class="location-info">in Goa, India</span>
+                    </div>
+                    <div class="sort-options">
+                        <select class="sort-select">
+                            <option>Recommended</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Rating: High to Low</option>
+                            <option>Distance: Near to Far</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="experiences-grid" id="experience-list">
+                    <!-- Experience cards will be dynamically generated -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Action Bar -->
+        <footer class="bottom-action-bar">
+            <div class="action-content">
+                <div class="selected-info">
+                    <span class="selected-count">3 experiences selected</span>
+                    <span class="total-cost" id="total-cost">Total: ₹8,500</span>
+                </div>
+                <button class="proceed-btn" id="continue-to-booking">
+                    Proceed to Booking
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Booking Screen -->
+    <div id="booking-screen" class="screen">
+        <div class="container">
+            <header class="screen-header">
+                <button class="back-btn" id="booking-back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Complete Your Booking</h2>
+            </header>
+            
+            <main class="booking-content">
+                <div class="booking-summary">
+                    <h3>Trip Summary</h3>
+                    <div class="summary-item">
+                        <span>Destination</span>
+                        <span id="booking-destination">Goa</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Duration</span>
+                        <span id="booking-duration">5 Days</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Travelers</span>
+                        <span id="booking-travelers">2 People</span>
+                    </div>
+                </div>
+                
+                <div class="booking-items">
+                    <div class="booking-item">
+                        <div class="item-header">
+                            <i class="fas fa-plane"></i>
+                            <span>Flights</span>
+                            <button class="edit-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                        <div class="item-details">
+                            <p>Round trip flights</p>
+                            <p class="item-price">₹12,000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <div class="item-header">
+                            <i class="fas fa-hotel"></i>
+                            <span>Hotel</span>
+                            <button class="edit-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                        <div class="item-details">
+                            <p>Beach Resort, 4 nights</p>
+                            <p class="item-price">₹20,000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <div class="item-header">
+                            <i class="fas fa-car"></i>
+                            <span>Airport Transfer</span>
+                            <button class="edit-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                        <div class="item-details">
+                            <p>Round trip airport cab</p>
+                            <p class="item-price">₹2,000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <div class="item-header">
+                            <i class="fas fa-route"></i>
+                            <span>Local Transport</span>
+                            <button class="edit-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                        <div class="item-details">
+                            <p>Daily local transportation</p>
+                            <p class="item-price">₹3,000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="booking-item">
+                        <div class="item-header">
+                            <i class="fas fa-star"></i>
+                            <span>Activities</span>
+                            <button class="edit-btn">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </div>
+                        <div class="item-details">
+                            <p>Selected experiences</p>
+                            <p class="item-price">₹8,000</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹45,000</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Taxes & Fees</span>
+                        <span id="taxes">₹3,600</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total</span>
+                        <span id="total">₹48,600</span>
+                    </div>
+                </div>
+                
+                <button class="book-now-btn" id="book-now">
+                    Book Now
+                    <i class="fas fa-lock"></i>
+                </button>
+            </main>
+        </div>
+    </div>
+
+    <!-- Confirmation Screen -->
+    <div id="confirmation-screen" class="screen">
+        <div class="container">
+            <header class="screen-header">
+                <h2>Booking Confirmed!</h2>
+            </header>
+            
+            <main class="confirmation-content">
+                <div class="success-animation">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                
+                <h3>Your trip is confirmed</h3>
+                <p class="booking-reference">Booking ID: #TBO2024</p>
+                
+                <div class="itinerary-summary">
+                    <div class="summary-card">
+                        <h4>Destination</h4>
+                        <p id="confirm-destination">Goa, India</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Dates</h4>
+                        <p id="confirm-dates">Dec 15-20, 2024</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Travelers</h4>
+                        <p id="confirm-travelers">2 Adults</p>
+                    </div>
+                </div>
+                
+                <div class="editable-sections">
+                    <h4>Manage Your Booking</h4>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="change-hotel">
+                            <i class="fas fa-hotel"></i>
+                            Change Hotel
+                        </button>
+                        <button class="action-btn" id="add-experience">
+                            <i class="fas fa-plus"></i>
+                            Add Experience
+                        </button>
+                        <button class="action-btn" id="modify-dates">
+                            <i class="fas fa-calendar"></i>
+                            Modify Dates
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="share-section">
+                    <h4>Share Your Trip</h4>
+                    <div class="share-buttons">
+                        <button class="share-btn" id="download-itinerary">
+                            <i class="fas fa-download"></i>
+                            Download
+                        </button>
+                        <button class="share-btn" id="share-trip">
+                            <i class="fas fa-share"></i>
+                            Share
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="new-trip-btn" id="plan-new-trip">
+                    Plan Another Trip
+                    <i class="fas fa-plus"></i>
+                </button>
+            </main>
+        </div>
+    </div>
+
+    <!-- Website Footer -->
+    <footer class="website-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Experio</h3>
+                <p>Revolutionary intent-based travel planning. Plan your entire trip end-to-end in one seamless flow.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li><a href="#voice-search">Voice Search</a></li>
+                    <li><a href="#smart-recommendations">Smart Recommendations</a></li>
+                    <li><a href="#unified-booking">Unified Booking</a></li>
+                    <li><a href="#budget-planning">Budget Planning</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Destinations</h4>
+                <ul>
+                    <li><a href="#beach">Beach Destinations</a></li>
+                    <li><a href="#adventure">Adventure Trips</a></li>
+                    <li><a href="#culture">Cultural Experiences</a></li>
+                    <li><a href="#relaxation">Relaxation Getaways</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Experio. All rights reserved. Built with ❤️ for seamless travel experiences.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
